@@ -1,0 +1,45 @@
+{% extends 'students/base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Edit Student{% else %}Add Student{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                {% if form.instance.pk %}
+                    Edit Student
+                {% else %}
+                    Add Student
+                {% endif %}
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="d-flex gap-2 mt-3">
+                    <!-- SUBMIT BUTTON -->
+                    <button type="submit" class="btn btn-success">
+                        {% if form.instance.pk %}
+                            Update
+                        {% else %}
+                            Add Student
+                        {% endif %}
+                    </button>
+
+                    <!-- CANCEL BUTTON -->
+                    <a href="{% url 'student_list' %}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
